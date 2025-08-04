@@ -2,9 +2,9 @@ package com.eventostec.api.service;
 
 import com.eventostec.api.application.service.AddressService;
 import com.eventostec.api.application.service.CouponService;
-import com.eventostec.api.application.service.EventService;
+import com.eventostec.api.application.service.EventServiceImpl;
 import com.eventostec.api.domain.event.*;
-import com.eventostec.api.adapters.outbound.entites.repositories.EventRepository;
+import com.eventostec.api.adapters.outbound.repositories.JpaEventRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -41,10 +41,10 @@ class EventServiceTest {
     private CouponService couponService;
 
     @Mock
-    private EventRepository repository;
+    private JpaEventRepository repository;
 
     @InjectMocks
-    private EventService eventService;
+    private EventServiceImpl eventService;
 
     private final String adminKey = "test-admin-key";
     private final String bucketName = "test-bucket";
@@ -52,7 +52,7 @@ class EventServiceTest {
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        eventService = new EventService(s3Client, addressService, couponService, repository);
+        eventService = new EventServiceImpl(s3Client, addressService, couponService, repository);
         // Configurando valores diretamente nos atributos usando ReflectionTestUtils
         ReflectionTestUtils.setField(eventService, "adminKey", adminKey);
         ReflectionTestUtils.setField(eventService, "bucketName", bucketName);

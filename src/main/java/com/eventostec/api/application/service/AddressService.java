@@ -3,7 +3,7 @@ package com.eventostec.api.application.service;
 import com.eventostec.api.domain.address.Address;
 import com.eventostec.api.domain.event.Event;
 import com.eventostec.api.domain.event.EventRequestDTO;
-import com.eventostec.api.adapters.outbound.entites.repositories.AddressRepository;
+import com.eventostec.api.adapters.outbound.repositories.AddressRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

@@ -1,10 +1,11 @@
-package com.eventostec.api.application.service;
+ package com.eventostec.api.application.service;
 
+import com.eventostec.api.application.usecases.EventUseCases;
 import com.eventostec.api.domain.address.Address;
 import com.eventostec.api.domain.coupon.Coupon;
 import com.eventostec.api.domain.event.*;
 import com.eventostec.api.utils.mappers.EventMapper;
-import com.eventostec.api.adapters.outbound.entites.repositories.EventRepository;
+import com.eventostec.api.adapters.outbound.repositories.JpaEventRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -30,7 +31,9 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 @RequiredArgsConstructor
-public class EventService {
+public class EventServiceImpl implements EventUseCases {
+
+    
 
     @Value("${aws.bucket.name}")
     private String bucketName;
@@ -64,8 +67,7 @@ public class EventService {
     }
 
     public List<EventResponseDTO> getUpcomingEvents(int page, int size) {
-        Pageable pageable = PageRequest.of(page, size);
-        Page<EventAddressProjection> eventsPage = this.repository.findUpcomingEvents(new Date(), pageable);
+        Page<EventAddressProjection> eventsPage = (Page<EventAddressProjection>) this.repository.findUpcomingEvents(page, size);
         return eventsPage.map(event -> new EventResponseDTO(
                         event.getId(),
                         event.getTitle(),
@@ -141,9 +143,9 @@ public class EventService {
         startDate = (startDate != null) ? startDate : new Date(0);
         endDate = (endDate != null) ? endDate : new Date();
 
-        Pageable pageable = PageRequest.of(page, size);
 
-        Page<EventAddressProjection> eventsPage = this.repository.findFilteredEvents(city, uf, startDate, endDate, pageable);
+
+        Page<EventAddressProjection> eventsPage = (Page<EventAddressProjection>) this.repository.findFilteredEvents(city, uf, startDate, endDate, page, size);
         return eventsPage.map(event -> new EventResponseDTO(
                         event.getId(),
                         event.getTitle(),

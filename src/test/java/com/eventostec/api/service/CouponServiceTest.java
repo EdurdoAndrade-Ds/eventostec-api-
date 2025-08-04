@@ -4,8 +4,8 @@ import com.eventostec.api.application.service.CouponService;
 import com.eventostec.api.domain.coupon.Coupon;
 import com.eventostec.api.domain.coupon.CouponRequestDTO;
 import com.eventostec.api.domain.event.Event;
-import com.eventostec.api.adapters.outbound.entites.repositories.CouponRepository;
-import com.eventostec.api.adapters.outbound.entites.repositories.EventRepository;
+import com.eventostec.api.adapters.outbound.repositories.CouponRepository;
+import com.eventostec.api.adapters.outbound.repositories.JpaEventRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -23,7 +23,7 @@ class CouponServiceTest {
     private CouponRepository couponRepository;
 
     @Mock
-    private EventRepository eventRepository;
+    private JpaEventRepository eventRepository;
 
     @InjectMocks
     private CouponService couponService;
